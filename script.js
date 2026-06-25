@@ -105,3 +105,25 @@ form.addEventListener('submit', (e) => {
 
 // Render messages immediately when the page loads
 renderMessages();
+
+/* Paste this at the very bottom of your JS file */
+window.onload = function() {
+    let duration = 3 * 1000;
+    let end = Date.now() + duration;
+
+    (function frame() {
+        confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'] });
+        confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'] });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    }());
+
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+            let balloons = document.querySelectorAll('.balloon');
+            balloons.forEach(balloon => balloon.classList.add('fly-away'));
+        }
+    });
+};
