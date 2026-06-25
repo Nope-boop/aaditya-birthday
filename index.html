@@ -5,39 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happy Birthday Aaditya!</title>
     <link rel="stylesheet" href="style.css">
-    <!-- CDN for the Confetti library -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
-<div class="balloon left-balloon">🎈</div>
-<div class="balloon right-balloon">🎈</div>
-    <!-- Replace 'birthday-song.mp3' with your actual audio file in the same folder -->
-    <audio id="bday-audio" loop>
-        <source src="birthday-song.mp3" type="audio/mpeg">
+
+    <audio id="bg-music" loop>
+        <source src="birthday_song.mp3" type="audio/mpeg">
     </audio>
 
-    <div class="scroll-container">
-        <!-- SECTION 1: Wishes -->
-        <section id="section1" class="full-page">
-            <button id="start-btn">Start Celebration 🎵</button>
-            <div class="content fade-in">
-                <h1>Happy 18th Birthday, Aaditya! 🎉</h1>
-                <p>Wishing you an incredible year ahead filled with joy, success, and unforgettable memories. Let's celebrate!</p>
-            </div>
-            <div class="scroll-indicator">↓ Scroll Down ↓</div>
+    <div id="start-screen">
+        <button id="start-btn">Open Aaditya's Birthday Surprise 🎈</button>
+    </div>
+
+    <div class="container">
+        
+        <section class="panel" id="section1">
+            <h1 class="fancy-text">Happy Birthday, Aaditya!</h1>
+            <p class="subtitle">Wishing you the most amazing day ever.</p>
+            <p class="scroll-prompt">Scroll down 👇</p>
         </section>
 
-        <!-- SECTION 2: Countdown -->
-        <section id="section2" class="full-page">
-            <div class="content">
-                <h2>Countdown to July 1st ⏳</h2>
-                <div class="timer">
-                    <div class="time-box"><span id="days">00</span><p>Days</p></div>
-                    <div class="time-box"><span id="hours">00</span><p>Hours</p></div>
-                    <div class="time-box"><span id="minutes">00</span><p>Mins</p></div>
-                    <div class="time-box"><span id="seconds">00</span><p>Secs</p></div>
-                </div>
+        <section class="panel" id="section2">
+            <h2>Countdown to the Big Day</h2>
+            <div id="countdown">
+                <div class="time-box"><span id="days">00</span>Days</div>
+                <div class="time-box"><span id="hours">00</span>Hours</div>
+                <div class="time-box"><span id="minutes">00</span>Minutes</div>
+                <div class="time-box"><span id="seconds">00</span>Seconds</div>
             </div>
         </section>
 
-        <!-- SECTION 3: Message Board -->
+        <section class="panel" id="section3">
+            <h2>Birthday Wishes</h2>
+            <div id="messages-container">
+                <p class="loading">Loading messages...</p>
+            </div>
+        </section>
+
+        <section class="panel form-panel" id="section4">
+            <h2>Leave a Message for Aaditya</h2>
+            <form id="message-form">
+                <input type="text" id="sender-name" placeholder="Your Name" required>
+                <textarea id="sender-message" placeholder="Write your birthday wish here..." required></textarea>
+                <button type="submit">Send Wish</button>
+            </form>
+        </section>
+
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
