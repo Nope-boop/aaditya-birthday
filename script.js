@@ -1,0 +1,102 @@
+// --- 1. Audio Setup ---
+const audio = document.getElementById('bday-audio');
+const startBtn = document.getElementById('start-btn');
+
+startBtn.addEventListener('click', () => {
+    audio.play();
+    startBtn.style.display = 'none'; // Hide button after clicking
+});
+
+// --- 2. Countdown & Confetti Logic ---
+// Automatically targets July 1st of the current year
+const currentYear = new Date().getFullYear();
+let bdayDate = new Date(`July 1, ${currentYear} 00:00:00`).getTime();
+
+// If July 1st has already passed this year, count down to next year
+if (new Date().getTime() > bdayDate) {
+    bdayDate = new Date(`July 1, ${currentYear + 1} 00:00:00`).getTime();
+}
+
+let confettiFired = false;
+
+const timerInterval = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = bdayDate - now;
+
+    // If countdown hits zero
+    if (distance <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById('days').innerText = "00";
+        document.getElementById('hours').innerText = "00";
+        document.getElementById('minutes').innerText = "00";
+        document.getElementById('seconds').innerText = "00";
+        
+        if (!confettiFired) {
+            fireConfetti();
+            confettiFired = true;
+        }
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    // Format with leading zeros
+    document.getElementById('days').innerText = days.toString().padStart(2, '0');
+    document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+    document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+    document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+}, 1000);
+
+function fireConfetti() {
+    const duration = 15 * 1000;
+    const animationEnd = Date.now() + duration;
+    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 999 };
+
+    const interval = setInterval(function() {
+        const timeLeft = animationEnd - Date.now();
+        if (timeLeft <= 0) { return clearInterval(interval); }
+        const particleCount = 50 * (timeLeft / duration);
+        confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+    }, 250);
+}
+
+// --- 3. Instant Message Board Logic ---
+const form = document.getElementById('message-form');
+const messagesContainer = document.getElementById('messages-container');
+
+// Initial dummy messages for aesthetics
+let messages = [
+    { name: "Best Friend", text: "Happy 18th Aaditya! Have a great one!" }
+];
+
+const renderMessages = () => {
+    messagesContainer.innerHTML = '';
+    // Reverse array to show newest at the top
+    [...messages].reverse().forEach(msg => {
+        const div = document.createElement('div');
+        div.className = 'msg-card';
+        div.innerHTML = `<strong>${msg.name}</strong><span>${msg.text}</span>`;
+        messagesContainer.appendChild(div);
+    });
+};
+
+form.addEventListener('submit', (e) => {
+    e.preventDefault(); // Prevents page reload
+    
+    const name = document.getElementById('sender-name').value;
+    const text = document.getElementById('sender-msg').value;
+
+    // Add new message to array and re-render
+    messages.push({ name, text });
+    renderMessages();
+    form.reset();
+    
+    // Smooth scroll back up to Section 3 to see the new message
+    document.getElementById('section3').scrollIntoView({ behavior: 'smooth' });
+});
+
+// Render initial messages on load
+renderMessages();
