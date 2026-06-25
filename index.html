@@ -41,14 +41,25 @@
         </section>
 
         <!-- SECTION 3: Message Board -->
-        <section id="section3" class="full-page">
-            <div class="content message-board-wrapper">
-                <h2>Messages for Aaditya 💌</h2>
-                <div id="messages-container">
-                    <!-- Messages render here -->
-                </div>
+        <section>
+    <div>
+        <h2>Messages for Aaditya 💌</h2>
+        <div id="messages-container" style="max-height: 300px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; margin-bottom: 20px;">
             </div>
-        </section>
+    </div>
+</section>
+
+<section>
+    <div>
+        <h3>Leave a Message! ✍️</h3>
+        <input type="text" id="sender-name" placeholder="Your Name" required>
+        <textarea id="message-text" placeholder="Write your birthday wish..." required></textarea>
+        <button id="submit-msg">Send Message</button>
+    </div>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
         <!-- SECTION 4: Short Input Form -->
         <section id="section4" class="short-page">
