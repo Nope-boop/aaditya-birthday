@@ -67,8 +67,8 @@ function fireConfetti() {
 const form = document.getElementById('message-form');
 const messagesContainer = document.getElementById('messages-container');
 
-// Initial dummy messages for aesthetics
-let messages = [
+// Load saved messages from browser memory, or use a default if it's empty
+let messages = JSON.parse(localStorage.getItem('aadityaMessages')) || [
     { name: "Best Friend", text: "Happy 18th Aaditya! Have a great one!" }
 ];
 
@@ -84,19 +84,24 @@ const renderMessages = () => {
 };
 
 form.addEventListener('submit', (e) => {
-    e.preventDefault(); // Prevents page reload
+    e.preventDefault(); 
     
     const name = document.getElementById('sender-name').value;
     const text = document.getElementById('sender-msg').value;
 
-    // Add new message to array and re-render
+    // Add new message to array
     messages.push({ name, text });
+    
+    // Save the updated array directly to the browser's local storage
+    localStorage.setItem('aadityaMessages', JSON.stringify(messages));
+    
+    // Update the screen and clear the form
     renderMessages();
     form.reset();
     
-    // Smooth scroll back up to Section 3 to see the new message
+    // Smooth scroll back up to Section 3
     document.getElementById('section3').scrollIntoView({ behavior: 'smooth' });
 });
 
-// Render initial messages on load
+// Render messages immediately when the page loads
 renderMessages();
